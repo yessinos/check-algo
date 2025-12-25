@@ -1,0 +1,42 @@
+ALGORITHM sentence
+VAR
+    str: STRING;
+    i, counter_char, counter_word, counter_vowels: INTEGER;
+    vowels: ARRAY_OF CHAR := ["a", "e", "i", "o", "u", "A", "E", "I", "O", "U"]
+BEGIN
+    // Read sentence char by char that ends with a point
+    i:= 0;
+    REPEAT
+        Write("Enter a character")      //  H
+        Read(str[i])
+        i:= i + 1;
+    UNTIL ( str[i] === "." )
+
+    // counter char
+    counter_char:= 0;
+    FOR i FROM 0 TO str.length-1 STEP step  DO
+        IF ( str[i] != " " OR str[i] != "." ) THEN
+            counter_char:= counter_char + 1; 
+        END_IF
+    END_FOR
+    Write("The number of character is "+ counter_char)
+
+    // counter word
+    counter_word:= 1;
+    FOR i FROM 0 TO str.length-1 STEP step  DO      //  hello its me.   hello.
+        IF (str[i] === " ") THEN
+            counter_word:= counter_word + 1;
+        END_IF
+    END_FOR
+    Write("The number of words is "+ counter_word)
+
+    // counter vowels
+    counter_vowels:= 0;
+    FOR i FROM 0 TO str.length-1 STEP step  DO
+        IF ( str[i] in vowels ) THEN
+            counter_vowels:= counter_vowels + 1;
+        END_IF
+    END_FOR
+
+    Write("The number of vowels is " + counter_vowels)
+END
